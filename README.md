@@ -1,4 +1,4 @@
-# termvid
+# ASCII ART GEN
 
 Play videos as **colored ASCII art inside your terminal** — and convert images
 or videos to plain-text ASCII. Silent by design, fully local, no browser or
@@ -54,8 +54,8 @@ Run these commands from the folder containing `pyproject.toml` (the repo root).
 ### Windows (PowerShell)
 
 ```powershell
-git clone https://github.com/<your-username>/termvid.git
-cd termvid
+git clone https://github.com/parthh-06/ascii-art-generator.git
+cd ascii-art-generator
 
 # 1. Create a private virtual environment inside the project
 py -3.11 -m venv .venv
@@ -95,8 +95,8 @@ Or activate with `.venv\Scripts\activate.bat` and run `termvid play demo.mp4`.
 ### macOS / Linux
 
 ```bash
-git clone https://github.com/<your-username>/termvid.git
-cd termvid
+git clone https://github.com/parthh-06/ascii-art-generator.git
+cd ascii-art-generator
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
@@ -157,11 +157,11 @@ termvid play VIDEO [--style classic|blocks|green|mono]
                    [--charset RAMP] [--invert] [--contrast N] [--brightness N]
 ```
 
-| Key | Action |
-|---|---|
-| `q` / `Q` / `Esc` | Quit immediately |
-| `Space` | Pause / resume |
-| `Ctrl+C` | Quit (terminal is restored) |
+| Key               | Action                      |
+| ----------------- | --------------------------- |
+| `q` / `Q` / `Esc` | Quit immediately            |
+| `Space`           | Pause / resume              |
+| `Ctrl+C`          | Quit (terminal is restored) |
 
 - **Auto-fit:** the grid fits your current terminal, leaving one column and the
   bottom row free for the status bar. Resize the terminal during playback and
@@ -224,12 +224,12 @@ Writes one UTF-8 text file (`-o` is a short alias for `--out`):
 
 ## Styles
 
-| Style | What it draws | Best for |
-|---|---|---|
-| `classic` (default) | Colored ASCII characters from the ramp; spaces stay uncolored | The classic ASCII-art look with color |
-| `blocks` | `▀` half-blocks, foreground = top pixel, background = bottom pixel | Smoothest, highest-detail "video in the terminal" look |
-| `green` | Phosphor-green ASCII characters, brightness from dim to bright green | Retro CRT terminal vibe |
-| `mono` | Light-gray ASCII characters on black | Maximum speed, minimal output |
+| Style               | What it draws                                                        | Best for                                               |
+| ------------------- | -------------------------------------------------------------------- | ------------------------------------------------------ |
+| `classic` (default) | Colored ASCII characters from the ramp; spaces stay uncolored        | The classic ASCII-art look with color                  |
+| `blocks`            | `▀` half-blocks, foreground = top pixel, background = bottom pixel   | Smoothest, highest-detail "video in the terminal" look |
+| `green`             | Phosphor-green ASCII characters, brightness from dim to bright green | Retro CRT terminal vibe                                |
+| `mono`              | Light-gray ASCII characters on black                                 | Maximum speed, minimal output                          |
 
 `blocks` doubles vertical pixel resolution compared with the character styles;
 it also produces the largest frames.
@@ -238,12 +238,12 @@ it also produces the largest frames.
 
 Available on `play`, `image` and `save`:
 
-| Option | Default | Notes |
-|---|---|---|
+| Option           | Default   | Notes                                                                                                                                                                    |
+| ---------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `--charset RAMP` | `classic` | Preset `classic` = ` .:-=+*#%@`, preset `dense` = 70-character ramp, or any literal string from dark to bright. Quote ramps containing spaces, e.g. `--charset " .oO@"`. |
-| `--invert` | off | Swaps dark/bright areas. For `blocks`, RGB colors are inverted. |
-| `--contrast N` | `1.0` | `0.0`–`4.0`, pivoting around mid-gray. |
-| `--brightness N` | `0.0` | `-1.0`–`1.0`, added after contrast. |
+| `--invert`       | off       | Swaps dark/bright areas. For `blocks`, RGB colors are inverted.                                                                                                          |
+| `--contrast N`   | `1.0`     | `0.0`–`4.0`, pivoting around mid-gray.                                                                                                                                   |
+| `--brightness N` | `0.0`     | `-1.0`–`1.0`, added after contrast.                                                                                                                                      |
 
 Charsets must be non-empty and cannot contain control characters (newlines,
 tabs, ESC). Use single-width characters for predictable alignment.
@@ -273,12 +273,12 @@ Measured on the development laptop (i5-11400H, Python 3.11, OpenCV 5.1,
 640x360 demo, 120x34 grid, 24 fps target). Timings are **Python rendering
 only**; terminal write throughput is not included:
 
-| Style | Render ms/frame | Render-only max fps | Frame size | Output at 24 fps |
-|---|---:|---:|---:|---:|
-| `classic` | 9.27 ms | ~108 fps | 71.6 KB | 1.68 MB/s |
-| `blocks` | 17.78 ms | ~56 fps | 147.4 KB | 3.46 MB/s |
-| `green` | 5.82 ms | ~172 fps | 61.1 KB | 1.43 MB/s |
-| `mono` | 2.76 ms | ~363 fps | 4.1 KB | 0.10 MB/s |
+| Style     | Render ms/frame | Render-only max fps | Frame size | Output at 24 fps |
+| --------- | --------------: | ------------------: | ---------: | ---------------: |
+| `classic` |         9.27 ms |            ~108 fps |    71.6 KB |        1.68 MB/s |
+| `blocks`  |        17.78 ms |             ~56 fps |   147.4 KB |        3.46 MB/s |
+| `green`   |         5.82 ms |            ~172 fps |    61.1 KB |        1.43 MB/s |
+| `mono`    |         2.76 ms |            ~363 fps |     4.1 KB |        0.10 MB/s |
 
 Decode + BGR-to-RGB for `demo.mp4` measured 1.07 ms/frame. Real playback speed
 also depends on your terminal, window size, font and GPU; if frames drop,
@@ -334,16 +334,16 @@ video file
 
 ## Troubleshooting
 
-| Problem | Fix |
-|---|---|
-| `termvid: command not found` / not recognized | Activate the venv (`.\.venv\Scripts\Activate.ps1`), or run `.\.venv\Scripts\termvid.exe` directly. |
-| PowerShell blocks `Activate.ps1` | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, or skip activation and use the `.exe` path. |
-| `python` opens Microsoft Store | Use `py -3.11` (or install Python from python.org and tick "Add python.exe to PATH"). |
-| Colors are wrong / escape codes show up | Use Windows Terminal or another truecolor ANSI terminal. Update Windows Terminal if needed. |
-| Playback looks laggy | Lower `--width` (e.g. `--width 80`), lower `--fps` (e.g. `--fps 15`), or use `--style mono`; a smaller/maximized-but-not-tiny window also helps. |
-| Video won't open | The codec may not be supported by OpenCV's bundled FFmpeg. Re-encode to H.264/AAC MP4 with another tool. |
-| Install fails while building dependencies | Make sure you have internet access the first time; `pip install -e .` downloads NumPy/OpenCV and build tools. |
-| `pip install -e .` permission errors | Run it through the venv's Python (`.\.venv\Scripts\python.exe -m pip install -e .`) and avoid installing globally. |
+| Problem                                       | Fix                                                                                                                                              |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `termvid: command not found` / not recognized | Activate the venv (`.\.venv\Scripts\Activate.ps1`), or run `.\.venv\Scripts\termvid.exe` directly.                                               |
+| PowerShell blocks `Activate.ps1`              | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, or skip activation and use the `.exe` path.                                      |
+| `python` opens Microsoft Store                | Use `py -3.11` (or install Python from python.org and tick "Add python.exe to PATH").                                                            |
+| Colors are wrong / escape codes show up       | Use Windows Terminal or another truecolor ANSI terminal. Update Windows Terminal if needed.                                                      |
+| Playback looks laggy                          | Lower `--width` (e.g. `--width 80`), lower `--fps` (e.g. `--fps 15`), or use `--style mono`; a smaller/maximized-but-not-tiny window also helps. |
+| Video won't open                              | The codec may not be supported by OpenCV's bundled FFmpeg. Re-encode to H.264/AAC MP4 with another tool.                                         |
+| Install fails while building dependencies     | Make sure you have internet access the first time; `pip install -e .` downloads NumPy/OpenCV and build tools.                                    |
+| `pip install -e .` permission errors          | Run it through the venv's Python (`.\.venv\Scripts\python.exe -m pip install -e .`) and avoid installing globally.                               |
 
 ## Project layout
 
